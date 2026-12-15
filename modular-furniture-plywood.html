@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EEPRON Modular plywood for modular furniture, kitchens, wardrobes and interior cabinetry.">
+<title>EEPRON Modular Furniture Plywood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="inner-pages.css"><link rel="stylesheet" href="premium.css">
+<style>
+.mf-hero{position:relative;min-height:620px;background:#111;color:#fff;overflow:hidden;isolation:isolate;display:flex;align-items:center}
+.mf-track{position:absolute;inset:0;z-index:-2}
+.mf-slide{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity 1s ease,transform 6s ease}.mf-slide.active{opacity:1;transform:scale(1)}
+.mf-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.05)}
+.mf-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.65) 48%,rgba(0,0,0,.15) 100%),linear-gradient(0deg,rgba(0,0,0,.35),transparent 55%)}
+.mf-copy{position:relative;max-width:1240px;padding-top:100px;padding-bottom:120px}
+.mf-copy .eyebrow{display:inline-flex;align-items:center;gap:12px;letter-spacing:.22em;font-weight:800;font-size:12px;color:#fff;margin:0}
+.mf-copy .eyebrow:before{content:"";width:34px;height:3px;background:#c71920}
+.mf-copy h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(46px,7vw,88px);line-height:.95;letter-spacing:-.02em;margin:16px 0 18px;max-width:820px;text-shadow:0 5px 22px #0008}
+.mf-copy h1 em{color:#ef292f;font-style:normal}
+.mf-copy p:not(.eyebrow){max-width:580px;font-size:17px;line-height:1.75;color:#f0eae5;margin:0 0 24px}
+.mf-controls{position:absolute;left:0;right:0;bottom:30px;display:flex;align-items:center;gap:14px;padding:0 max(22px,calc((100% - 1240px)/2 + 22px))}
+.mf-arrow{width:46px;height:46px;border-radius:50%;border:1px solid #fff8;background:#0006;color:#fff;font-size:20px;cursor:pointer;transition:background .25s}
+.mf-arrow:hover{background:#c71920;border-color:#c71920}
+.mf-dots{display:flex;gap:8px}.mf-dots button{width:34px;height:4px;border:0;padding:0;background:#fff5;cursor:pointer;transition:background .25s}.mf-dots button.active{background:#ef292f}
+@media(max-width:700px){.mf-hero{min-height:560px}.mf-copy{padding-top:70px;padding-bottom:110px}.mf-copy p:not(.eyebrow){font-size:15px}}
+@media(prefers-reduced-motion:reduce){.mf-slide{transition:none;transform:none}}
+
+.mf-intro{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(35px,7vw,100px);padding-top:96px;padding-bottom:96px;align-items:center}
+.mf-kicker{font-size:11px;letter-spacing:.2em;font-weight:800;color:#c71920;margin:0 0 15px}
+.mf-intro-copy h2,.mf-gallery-heading h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(38px,5vw,62px);line-height:1;margin:0 0 20px;color:#171717}
+.mf-intro-copy h2 em,.mf-gallery-heading h2 em{font-style:normal;color:#c71920}
+.mf-intro-copy>p:not(.mf-kicker){font-size:16px;line-height:1.85;color:#666;max-width:570px;margin:0 0 28px}
+.mf-benefits{border-top:1px solid #e8e8e8}.mf-benefits article{display:flex;gap:22px;padding:23px 0;border-bottom:1px solid #e8e8e8}
+.mf-benefits article>span{font-family:'Barlow Condensed',sans-serif;font-size:25px;font-weight:700;color:#c71920}
+.mf-benefits h3{font-size:17px;margin:0 0 6px;color:#171717}.mf-benefits p{font-size:14px;line-height:1.65;color:#777;margin:0}
+.mf-gallery-section{background:#f5f5f3;padding:84px 0 96px}.mf-gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:32px}
+.mf-gallery-heading h2{margin-bottom:0}.mf-gallery-heading>p{max-width:340px;color:#777;line-height:1.7;margin:0 0 4px}
+.mf-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.mf-gallery-card{position:relative;margin:0;min-height:250px;overflow:hidden;background:#ddd}
+.mf-gallery-card.mf-gallery-wide{grid-column:span 2}.mf-gallery-card img{display:block;width:100%;height:100%;min-height:250px;object-fit:cover;transition:transform .6s ease}
+.mf-gallery-card:hover img{transform:scale(1.045)}.mf-gallery-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:38px 20px 17px;color:#fff;font-weight:700;font-size:14px;background:linear-gradient(transparent,rgba(0,0,0,.78))}
+.mf-gallery-card figcaption span{color:#ff555b;margin-right:12px;font-family:'Barlow Condensed',sans-serif}
+@media(max-width:760px){.mf-intro{grid-template-columns:1fr;padding-top:65px;padding-bottom:65px;gap:35px}.mf-gallery-section{padding:62px 0}.mf-gallery-heading{display:block}.mf-gallery-heading>p{margin-top:16px}.mf-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mf-gallery-card,.mf-gallery-card img{min-height:190px}.mf-gallery-card.mf-gallery-wide{grid-column:span 2}}
+@media(max-width:420px){.mf-gallery{grid-template-columns:1fr}.mf-gallery-card.mf-gallery-wide{grid-column:span 1}.mf-gallery-card,.mf-gallery-card img{min-height:220px}}
+</style></head>
+<body>
+<header class="site-header">
+<div class="topbar wrap"><a class="phone-link" href="tel:+916290662274">☎ <span>+91 6290 662 274</span></a><a class="brand" href="index.html" aria-label="EEPRON home"><span>EEPRON</span><small>PLY</small></a><a class="button button-small" href="contact.html">GET FREE QUOTE</a></div>
+<nav class="main-nav"><button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button><div class="nav-links wrap" id="navLinks"><a href="index.html">HOME</a><a href="about.html">ABOUT US</a><a href="products.html">PRODUCTS</a><a href="shuttering-plywood.html">SHUTTERING PLYWOOD</a><a href="modular-furniture-plywood.html" class="active">MODULAR FURNITURE</a><a href="gallery.html">GALLERY</a><a href="contact.html">CONTACT</a></div></nav>
+<div class="announcement-bar" aria-label="EEPRON updates"><div class="announcement-track"><b>✦</b><span>Water Proof</span><b>✦</b><span>Termite Proof</span><b>✦</b><span>Full Calibrated Boards</span><b>✦</b><span>CONTACT US FOR A FREE QUOTE</span><b>✦</b><span>Factory Direct Supply</span></div></div>
+</header>
+<main>
+<section class="mf-hero" id="mfSlider" aria-label="Modular furniture plywood"><div class="mf-track"><div class="mf-slide active"><img src="images/factory-09.jpeg" alt="EEPRON modular plywood stacked at the factory"></div><div class="mf-slide"><img src="images/factory-10.jpeg" alt="Smooth EEPRON plywood face for furniture" loading="lazy"></div><div class="mf-slide"><img src="images/factory-26.jpeg" alt="Stacked EEPRON plywood boards ready for dispatch" loading="lazy"></div></div><div class="mf-shade"></div>
+<div class="wrap mf-copy"><p class="eyebrow">MODULAR FURNITURE PLYWOOD</p><h1>EEPRON <em>MODULAR</em></h1><p>Plywood for modular kitchens, wardrobes, cabinetry and interior installations. Contact the EEPRON team for thickness, size and bulk supply.</p><a class="button" href="contact.html?product=9">GET FREE QUOTE ↗</a></div>
+<div class="mf-controls"><button class="mf-arrow" id="mfPrev" aria-label="Previous image">←</button><button class="mf-arrow" id="mfNext" aria-label="Next image">→</button><div class="mf-dots" id="mfDots"><button class="active" aria-label="Image 1"></button><button aria-label="Image 2"></button><button aria-label="Image 3"></button></div></div>
+</section>
+
+<section class="mf-intro wrap">
+  <div class="mf-intro-copy">
+    <p class="mf-kicker">MADE FOR MODERN INTERIORS</p>
+    <h2>Designed for spaces that <em>feel like home.</em></h2>
+    <p>EEPRON plywood supports modular kitchens, wardrobes, cabinets and custom interior furniture. Speak with our team about product options, thickness and bulk requirements.</p>
+    <a class="button" href="contact.html?product=9">DISCUSS YOUR REQUIREMENT ↗</a>
+  </div>
+  <div class="mf-benefits">
+    <article><span>01</span><div><h3>Modular kitchens</h3><p>Board options for functional kitchen cabinets and storage.</p></div></article>
+    <article><span>02</span><div><h3>Wardrobes &amp; cabinets</h3><p>Suitable for wardrobes, shelves and custom furniture work.</p></div></article>
+    <article><span>03</span><div><h3>Interior projects</h3><p>Connect with our team for product guidance and supply enquiries.</p></div></article>
+  </div>
+</section>
+<section class="mf-gallery-section">
+  <div class="wrap">
+    <div class="mf-gallery-heading"><div><p class="mf-kicker">FROM OUR EXISTING GALLERY</p><h2>Inside the <em>EEPRON world.</em></h2></div><p>Real images from the existing EEPRON website gallery.</p></div>
+    <div class="mf-gallery">
+      <figure class="mf-gallery-card mf-gallery-wide"><img src="images/factory-09.jpeg" alt="EEPRON plywood factory gallery image" loading="lazy"><figcaption><span>01</span> EEPRON operations</figcaption></figure>
+      <figure class="mf-gallery-card"><img src="images/factory-26.jpeg" alt="EEPRON plywood gallery image" loading="lazy"><figcaption><span>02</span> Plywood production</figcaption></figure>
+      <figure class="mf-gallery-card"><img src="images/factory-06.jpeg" alt="EEPRON plywood gallery image" loading="lazy"><figcaption><span>03</span> Product quality</figcaption></figure>
+      <figure class="mf-gallery-card"><img src="images/factory-07.jpeg" alt="EEPRON plywood gallery image" loading="lazy"><figcaption><span>04</span> Factory gallery</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer"><div class="wrap footer-grid"><div><a class="brand footer-brand" href="index.html"><span>EEPRON</span><small>PLY</small></a><p>A premium plywood manufacturing brand under United Enterprises, with facilities in Kolkata and Lucknow delivering calibrated plywood options across India.</p></div><div><h3>QUICK LINKS</h3><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a href="shuttering-plywood.html">Shuttering Plywood</a><a href="modular-furniture-plywood.html">Modular Furniture</a><a href="gallery.html">Gallery</a></div><div><h3>CONTACT INFO</h3><p>Street No. 194, CE Block (Newtown), Action Area I, Kolkata, West Bengal</p><a href="mailto:sales@eepronplywood.com">sales@eepronplywood.com</a><a href="tel:+916290662274">+91 6290 662 274</a><a href="https://www.eepronplywood.com">www.eepronplywood.com</a></div><div><h3>BUSINESS HOURS</h3><p>Contact our team for product enquiries and availability.</p></div></div><div class="footer-bottom wrap"><span>© EEPRON Plywood. All rights reserved.</span><a href="terms-and-conditions.html">Terms &amp; Conditions</a></div></footer>
+<script src="script.js"></script><script src="premium.js"></script><script src="motion.js"></script>
+<script>
+(function(){
+ var root=document.getElementById('mfSlider');if(!root)return;
+ var slides=[].slice.call(root.querySelectorAll('.mf-slide'));
+ var dots=[].slice.call(root.querySelectorAll('.mf-dots button'));
+ var index=0,timer;
+ function show(n){index=(n+slides.length)%slides.length;slides.forEach(function(el,i){el.classList.toggle('active',i===index)});dots.forEach(function(el,i){el.classList.toggle('active',i===index)})}
+ function play(){clearInterval(timer);timer=setInterval(function(){show(index+1)},5000)}
+ document.getElementById('mfNext').addEventListener('click',function(){show(index+1);play()});
+ document.getElementById('mfPrev').addEventListener('click',function(){show(index-1);play()});
+ dots.forEach(function(dot,i){dot.addEventListener('click',function(){show(i);play()})});
+ root.addEventListener('mouseenter',function(){clearInterval(timer)});root.addEventListener('mouseleave',play);
+ var start=0;root.addEventListener('touchstart',function(e){start=e.touches[0].clientX},{passive:true});
+ root.addEventListener('touchend',function(e){var delta=e.changedTouches[0].clientX-start;if(Math.abs(delta)>40){show(index+(delta<0?1:-1));play()}});
+ play();
+})();
+</script>
+</body></html>
