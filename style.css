@@ -300,3 +300,240 @@
 @media(max-width:600px){
   .video-hero .hero-brandline{font-size:8px;letter-spacing:.8px;margin-top:8px}
 }
+
+
+
+/* FINAL FIX: every homepage banner slide uses one identical frame on desktop and mobile */
+#homeSlider.hero-slider,
+#homeSlider.video-hero {
+  position: relative !important;
+  width: 100%;
+  height: clamp(440px, 52vw, 680px) !important;
+  min-height: 0 !important;
+  max-height: 680px;
+  overflow: hidden;
+  isolation: isolate;
+}
+#homeSlider .hero-slide,
+#homeSlider .hero-slide.active {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 100% !important;
+  min-height: 100% !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  transform: none;
+}
+/* Do not let any individual slide use a different contain/full-frame size. */
+#homeSlider .hero-slide.full-frame {
+  background-size: cover !important;
+  background-position: center center !important;
+}
+@media (max-width: 600px) {
+  #homeSlider.hero-slider,
+  #homeSlider.video-hero {
+    height: 480px !important;
+    min-height: 0 !important;
+    max-height: none;
+  }
+  #homeSlider .hero-slide,
+  #homeSlider .hero-slide.active {
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+}
+
+
+/* RESPONSIVE HOMEPAGE BANNER VISIBILITY FIX
+   Slides were behind the hero's background because of negative z-index.
+   Keep every slide in the same visible stacking layer on desktop and mobile. */
+#homeSlider.hero-slider {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: clamp(430px, 56vw, 700px) !important;
+  min-height: 430px !important;
+  max-height: 700px !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  background: #21160f !important;
+}
+#homeSlider .hero-slide,
+#homeSlider .hero-slide.active {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-image: var(--hero-image) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: cover !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  z-index: 0 !important;
+  transform: none !important;
+}
+#homeSlider .hero-slide.active {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+#homeSlider .hero-shade {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+#homeSlider .hero-content,
+#homeSlider .hero-arrow,
+#homeSlider .hero-dots,
+#homeSlider .hero-count {
+  position: relative;
+  z-index: 2 !important;
+}
+#homeSlider .hero-arrow,
+#homeSlider .hero-dots,
+#homeSlider .hero-count {
+  position: absolute !important;
+}
+@media (max-width: 768px) {
+  #homeSlider.hero-slider {
+    width: 100% !important;
+    height: 440px !important;
+    min-height: 440px !important;
+    max-height: none !important;
+  }
+  #homeSlider .hero-slide,
+  #homeSlider .hero-slide.active {
+    background-size: cover !important;
+    background-position: center center !important;
+  }
+  #homeSlider .hero-content {
+    padding-left: 22px !important;
+    padding-right: 22px !important;
+  }
+}
+@media (max-width: 380px) {
+  #homeSlider.hero-slider {
+    height: 390px !important;
+    min-height: 390px !important;
+  }
+}
+
+
+/* FINAL BANNER CONTENT ALIGNMENT — same centered composition on desktop and mobile */
+#homeSlider .hero-content {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 32px 7% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  z-index: 2 !important;
+}
+#homeSlider .hero-content .eyebrow,
+#homeSlider .hero-content h1,
+#homeSlider .hero-content .hero-subtitle,
+#homeSlider .hero-content .hero-brandline,
+#homeSlider .hero-content > p {
+  width: 100%;
+  max-width: 850px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+#homeSlider .hero-content h1 {
+  display: block !important;
+  padding-bottom: 18px !important;
+  margin-top: 12px !important;
+  margin-bottom: 0 !important;
+}
+#homeSlider .hero-content h1:after {
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+}
+#homeSlider .hero-content .hero-subtitle {
+  margin-top: 20px !important;
+}
+#homeSlider .hero-content .hero-actions {
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  flex-wrap: wrap !important;
+}
+#homeSlider .hero-content .hero-brandline {
+  width: 100% !important;
+}
+#homeSlider .hero-content > * {
+  flex-shrink: 0;
+}
+
+/* Desktop typography and spacing */
+@media (min-width: 769px) {
+  #homeSlider .hero-content {
+    padding: 40px 8% !important;
+  }
+  #homeSlider .hero-content h1 {
+    font-size: clamp(48px, 6vw, 82px) !important;
+    line-height: 1.05 !important;
+  }
+  #homeSlider .hero-content .hero-subtitle {
+    font-size: clamp(16px, 1.6vw, 21px) !important;
+  }
+}
+
+/* Tablet and mobile keep the same centered alignment, with compact sizing */
+@media (max-width: 768px) {
+  #homeSlider .hero-content {
+    inset: 0 !important;
+    padding: 24px 22px 54px !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+  #homeSlider .hero-content h1 {
+    font-size: clamp(34px, 8vw, 46px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -1px !important;
+    padding-bottom: 14px !important;
+  }
+  #homeSlider .hero-content .eyebrow {
+    font-size: 10px !important;
+    letter-spacing: 1.5px !important;
+  }
+  #homeSlider .hero-content .hero-subtitle,
+  #homeSlider .hero-content > p {
+    max-width: 520px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    margin-top: 15px !important;
+  }
+  #homeSlider .hero-content .hero-actions {
+    gap: 14px !important;
+    margin-top: 20px !important;
+  }
+}
+@media (max-width: 380px) {
+  #homeSlider .hero-content {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+  }
+  #homeSlider .hero-content h1 {
+    font-size: 32px !important;
+  }
+  #homeSlider .hero-content .hero-subtitle,
+  #homeSlider .hero-content > p {
+    font-size: 13px !important;
+  }
+}

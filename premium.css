@@ -456,3 +456,33 @@ img[src$="shuttering-black.jpg"],img[src$="shuttering-red.jpg"]{object-fit:cover
 .inner-hero>img[src$="modular-slide-1.jpg"]{object-position:55% center}
 .inner-hero>img[src$="shuttering-red.jpg"]{object-position:52% center}
 }
+
+
+/* Final responsive homepage slider: all five slides use one equal frame and image scale */
+#homeSlider.hero-slider,
+#homeSlider.video-hero,
+#homeSlider.hero-slider:has(.hero-slide.tall.active) {
+  height: min(820px, 78vw) !important;
+  min-height: 560px !important;
+  max-height: 820px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+#homeSlider .hero-slide,
+#homeSlider .hero-slide:before,
+#homeSlider .hero-slide:after {
+  background-size: cover !important;
+  background-position: center center !important;
+}
+#homeSlider .hero-slide:before { display: none !important; }
+#homeSlider .hero-slide:after { display: none !important; }
+@media (max-width: 600px) {
+  #homeSlider.hero-slider,
+  #homeSlider.video-hero,
+  #homeSlider.hero-slider:has(.hero-slide.tall.active) {
+    height: 560px !important;
+    min-height: 560px !important;
+    max-height: 560px;
+    aspect-ratio: auto;
+  }
+}
