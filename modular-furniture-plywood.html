@@ -42,6 +42,25 @@
 .mf-gallery-card figcaption span{color:#ff555b;margin-right:12px;font-family:'Barlow Condensed',sans-serif}
 @media(max-width:760px){.mf-intro{grid-template-columns:1fr;padding-top:65px;padding-bottom:65px;gap:35px}.mf-gallery-section{padding:62px 0}.mf-gallery-heading{display:block}.mf-gallery-heading>p{margin-top:16px}.mf-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mf-gallery-card,.mf-gallery-card img{min-height:190px}.mf-gallery-card.mf-gallery-wide{grid-column:span 2}}
 @media(max-width:420px){.mf-gallery{grid-template-columns:1fr}.mf-gallery-card.mf-gallery-wide{grid-column:span 1}.mf-gallery-card,.mf-gallery-card img{min-height:220px}}
+
+/* Mobile: full banner image with the content on top of it */
+@media(max-width:760px){
+.mf-hero{display:flex;align-items:flex-end;height:78vw;min-height:0;padding:0;background:#111}
+.mf-track{position:absolute;inset:0;z-index:-2}
+.mf-slide,.mf-slide.active{transform:none;overflow:hidden;background:#111}
+.mf-slide:before{content:"";position:absolute;inset:-26px;background:var(--img) center/cover no-repeat;filter:blur(24px) brightness(.55)}
+.mf-slide img{inset:0;width:100%;height:100%;object-fit:contain;filter:none}
+.mf-shade{display:block;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 42%,rgba(0,0,0,0) 72%)}
+.mf-copy{padding:0 18px 58px;max-width:none;width:100%}
+.mf-copy .eyebrow{font-size:9px;letter-spacing:.16em;gap:8px}
+.mf-copy .eyebrow:before{width:22px;height:2px}
+.mf-copy h1{font-size:clamp(30px,9.5vw,40px);margin:6px 0 10px}
+.mf-copy p:not(.eyebrow){display:none}
+.mf-copy .button{padding:9px 16px;font-size:11px;margin:0}
+.mf-controls{top:auto;bottom:14px;padding:0 14px;gap:10px}
+.mf-arrow{width:32px;height:32px;font-size:15px}
+.mf-dots button{width:22px;height:3px}
+}
 </style></head>
 <body>
 <header class="site-header">
@@ -50,7 +69,7 @@
 <div class="announcement-bar" aria-label="EEPRON updates"><div class="announcement-track"><b>✦</b><span>Water Proof</span><b>✦</b><span>Termite Proof</span><b>✦</b><span>Full Calibrated Boards</span><b>✦</b><span>CONTACT US FOR A FREE QUOTE</span><b>✦</b><span>Factory Direct Supply</span></div></div>
 </header>
 <main>
-<section class="mf-hero" id="mfSlider" aria-label="Modular furniture plywood"><div class="mf-track"><div class="mf-slide active"><img src="images/factory-09.jpeg" alt="EEPRON modular plywood stacked at the factory"></div><div class="mf-slide"><img src="images/factory-10.jpeg" alt="Smooth EEPRON plywood face for furniture" loading="lazy"></div><div class="mf-slide"><img src="images/factory-26.jpeg" alt="Stacked EEPRON plywood boards ready for dispatch" loading="lazy"></div></div><div class="mf-shade"></div>
+<section class="mf-hero" id="mfSlider" aria-label="Modular furniture plywood"><div class="mf-track"><div class="mf-slide active" style="--img:url(images/modular-slide-1.jpg)"><img src="images/modular-slide-1.jpg" alt="EEPRON plywood warehouse with stacked boards"></div><div class="mf-slide" style="--img:url(images/modular-slide-2.jpg)"><img src="images/modular-slide-2.jpg" alt="Timber logs and plywood stacks under blue sky" loading="lazy"></div><div class="mf-slide" style="--img:url(images/modular-slide-3.jpg)"><img src="images/modular-slide-3.jpg" alt="EEPRON film faced shuttering plywood in the factory" loading="lazy"></div></div><div class="mf-shade"></div>
 <div class="wrap mf-copy"><p class="eyebrow">MODULAR FURNITURE PLYWOOD</p><h1>EEPRON <em>MODULAR</em></h1><p>Plywood for modular kitchens, wardrobes, cabinetry and interior installations. Contact the EEPRON team for thickness, size and bulk supply.</p><a class="button" href="contact.html?product=9">GET FREE QUOTE ↗</a></div>
 <div class="mf-controls"><button class="mf-arrow" id="mfPrev" aria-label="Previous image">←</button><button class="mf-arrow" id="mfNext" aria-label="Next image">→</button><div class="mf-dots" id="mfDots"><button class="active" aria-label="Image 1"></button><button aria-label="Image 2"></button><button aria-label="Image 3"></button></div></div>
 </section>
@@ -80,7 +99,7 @@
   </div>
 </section>
 </main>
-<footer class="footer"><div class="wrap footer-grid"><div><a class="brand footer-brand" href="index.html"><span>EEPRON</span><small>PLY</small></a><p>A premium plywood manufacturing brand under United Enterprises, with facilities in Kolkata and Lucknow delivering calibrated plywood options across India.</p></div><div><h3>QUICK LINKS</h3><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a href="shuttering-plywood.html">Shuttering Plywood</a><a href="modular-furniture-plywood.html">Modular Furniture</a><a href="gallery.html">Gallery</a></div><div><h3>CONTACT INFO</h3><p>Street No. 194, CE Block (Newtown), Action Area I, Kolkata, West Bengal</p><a href="mailto:sales@eepronplywood.com">sales@eepronplywood.com</a><a href="tel:+916290662274">+91 6290 662 274</a><a href="https://www.eepronplywood.com">www.eepronplywood.com</a></div><div><h3>BUSINESS HOURS</h3><p>Contact our team for product enquiries and availability.</p></div></div><div class="footer-bottom wrap"><span>© EEPRON Plywood. All rights reserved.</span><a href="terms-and-conditions.html">Terms &amp; Conditions</a></div></footer>
+<footer class="footer"><div class="wrap footer-grid"><div><a class="brand footer-brand" href="index.html"><span>EEPRON</span><small>PLY</small></a><p>A premium plywood manufacturing brand with facilities in Kolkata and Lucknow delivering calibrated plywood options across India.</p></div><div><h3>QUICK LINKS</h3><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Products</a><a href="shuttering-plywood.html">Shuttering Plywood</a><a href="modular-furniture-plywood.html">Modular Furniture</a><a href="gallery.html">Gallery</a></div><div><h3>CONTACT INFO</h3><p>Street No. 194, CE Block (Newtown), Action Area I, Kolkata, West Bengal</p><a href="mailto:sales@eepronplywood.com">sales@eepronplywood.com</a><a href="tel:+916290662274">+91 6290 662 274</a><a href="https://www.eepronplywood.com">www.eepronplywood.com</a></div><div><h3>BUSINESS HOURS</h3><p>Contact our team for product enquiries and availability.</p></div></div><div class="footer-bottom wrap"><span>© EEPRON Plywood. All rights reserved.</span><a href="terms-and-conditions.html">Terms &amp; Conditions</a></div></footer>
 <script src="script.js"></script><script src="premium.js"></script><script src="motion.js"></script>
 <script>
 (function(){

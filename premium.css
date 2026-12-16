@@ -417,3 +417,42 @@ img,video,iframe{max-width:100%}
 .nav-links .nav-partner-link{background:#b98243;color:#fff!important;font-weight:800;padding-left:16px;padding-right:16px}
 .nav-links .nav-partner-link:hover{background:#95632f;color:#fff!important}
 @media(max-width:600px){.nav-links .nav-partner-link{text-align:center;margin-top:8px}}
+
+/* ===== Shuttering photos (Black / Red / Ultra) ===== */
+/* New Red & Black photos: board sits centred, so keep cover and centre on it */
+img[src$="shuttering-black.jpg"],img[src$="shuttering-red.jpg"]{object-fit:cover;object-position:52% 50%}
+/* Ultra photo is wide: show the full board, no crop or zoom */
+.product-card-image:has(img[src$="new.png"]),
+.product-detail-image:has(img[src$="new.png"]){background:#1b1511}
+.product-card-image img[src$="new.png"],
+.product-detail-image img[src$="new.png"],
+.shutter-product img[src$="new.png"]{object-fit:contain;object-position:center;background:#1b1511}
+.product-card-full:hover .product-card-image img[src$="new.png"],
+.product-detail-card:hover img[src$="new.png"],
+.shutter-product:hover img[src$="new.png"]{transform:none}
+
+/* ===== Mobile: homepage slider - full banner image with the content on top of it ===== */
+@media(max-width:760px){
+#homeSlider.hero-slider,#homeSlider.video-hero{--frame:78vw;height:var(--frame);min-height:0;background:#1b1511}
+#homeSlider.hero-slider:has(.hero-slide.tall.active){--frame:calc(100vw * 1.5)}
+#homeSlider .hero-slide{inset:0;overflow:hidden;background:#1b1511;transform:none!important}
+#homeSlider .hero-slide:before{content:"";position:absolute;inset:-26px;background:var(--hero-image) center/cover no-repeat;filter:blur(24px) brightness(.55)}
+#homeSlider .hero-slide:after{content:"";position:absolute;inset:0;background:var(--hero-image) center/contain no-repeat}
+#homeSlider .hero-shade{display:block;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.5) 40%,rgba(0,0,0,0) 70%)}
+#homeSlider.hero-slider:has(.hero-slide.tall.active) .hero-shade,#homeSlider.hero-slider:has(.hero-slide.tall.active) .hero-content{display:none}
+#homeSlider .hero-content{position:absolute;left:5%;right:5%;bottom:46px;padding:0;margin:0;width:auto}
+#homeSlider .hero-content h1{font-size:clamp(28px,8.6vw,36px);margin:0 0 8px}
+#homeSlider .hero-subtitle{display:none}
+#homeSlider .hero-arrow{top:50%;transform:translateY(-50%)}
+#homeSlider .hero-dots{bottom:16px}
+#homeSlider .hero-count{bottom:14px}
+#homeSlider .m-scroll-cue{display:none}
+}
+
+/* ===== Products & Shuttering page banners: full-width cover, no extra zoom ===== */
+.inner-hero>img[src$="modular-slide-1.jpg"],.inner-hero>img[src$="shuttering-red.jpg"]{width:100%;height:100%;object-fit:cover;object-position:center center;scale:1;opacity:.85}
+@media(max-width:760px){
+.inner-hero{min-height:460px}
+.inner-hero>img[src$="modular-slide-1.jpg"]{object-position:55% center}
+.inner-hero>img[src$="shuttering-red.jpg"]{object-position:52% center}
+}
